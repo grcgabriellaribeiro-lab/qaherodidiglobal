@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QA Hero — Product Specification</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bk: #080B0F;
+  --d1: #0E1318;
+  --d2: #141B22;
+  --d3: #1C2530;
+  --d4: #232F3E;
+  --wh: #FFFFFF;
+  --g1: #F0F4F8;
+  --g2: #8B9BB0;
+  --g3: #3D4F63;
+  --accent: #00E5A0;
+  --accent2: #00B87A;
+  --p1: #3D8BFF;   /* Part 1 - blue */
+  --p1d: #1A5BB5;
+  --p2: #00E5A0;   /* Part 2 - green */
+  --p2d: #00A374;
+  --p3: #FF8C30;   /* Part 3 - orange */
+  --p3d: #C86000;
+  --red: #FF4B4B;
+  --pu: #9B6FFF;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Space Grotesk', sans-serif;
+  background: var(--bk);
+  color: var(--wh);
+  font-size: 15px;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(8,11,15,0.95);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(0,229,160,0.1);
+  padding: 0 60px; height: 54px;
+  display: flex; align-items: center; gap: 24px;
+}
+.nav-logo {
+  font-family: 'Space Mono', monospace;
+  font-size: 16px; font-weight: 700;
+  color: var(--accent); letter-spacing: 1px;
+  margin-right: auto;
+}
+.nav-logo span { color: var(--g2); font-weight: 400; }
+nav a {
+  font-size: 11px; font-weight: 600; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--g3);
+  text-decoration: none; transition: color .2s;
+}
+nav a:hover { color: var(--accent); }
+
+/* COVER */
+.cover {
+  min-height: 100vh;
+  background: var(--bk);
+  padding: 120px 80px 80px;
+  display: flex; flex-direction: column; justify-content: center;
+  position: relative; overflow: hidden;
+}
+.cover-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(0,229,160,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,229,160,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+.cover-glow {
+  position: absolute; width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,229,160,0.08) 0%, transparent 70%);
+  top: -100px; right: -100px; pointer-events: none;
+}
+.cover-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(0,229,160,0.08);
+  border: 1px solid rgba(0,229,160,0.2);
+  border-radius: 3px; padding: 6px 16px;
+  font-family: 'Space Mono', monospace;
+  font-size: 10px; font-weight: 700; letter-spacing: 3px;
+  color: var(--accent); text-transform: uppercase;
+  margin-bottom: 36px; width: fit-content;
+}
+.cover h1 {
+  font-size: clamp(56px, 8vw, 100px);
+  font-weight: 700; line-height: 1.0;
+  letter-spacing: -2px;
+  margin-bottom: 24px;
+}
+.cover h1 .accent { color: var(--accent); }
+.cover-sub {
+  font-size: 19px; font-weight: 400; color: var(--g2);
+  max-width: 580px; margin-bottom: 60px; line-height: 1.75;
+}
+.cover-sub strong { color: var(--wh); font-weight: 600; }
+.cover-pills { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 60px; }
+.pill {
+  border-radius: 4px; padding: 8px 16px;
+  font-size: 13px; font-weight: 600;
+  font-family: 'Space Mono', monospace;
+}
+.pill-1 { background: rgba(61,139,255,0.12); border: 1px solid rgba(61,139,255,0.3); color: var(--p1); }
+.pill-2 { background: rgba(0,229,160,0.1); border: 1px solid rgba(0,229,160,0.25); color: var(--p2); }
+.pill-3 { background: rgba(255,140,48,0.1); border: 1px solid rgba(255,140,48,0.25); color: var(--p3); }
+.cover-meta {
+  display: flex; gap: 48px; flex-wrap: wrap;
+  padding-top: 40px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.cm strong {
+  display: block; font-size: 36px; font-weight: 700;
+  color: var(--accent); font-family: 'Space Mono', monospace;
+  line-height: 1;
+}
+.cm span { font-size: 12px; color: var(--g3); font-weight: 500; margin-top: 4px; display: block; }
+
+/* SECTIONS */
+section { padding: 88px 80px; }
+.sl {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px; font-weight: 700; letter-spacing: 4px;
+  text-transform: uppercase; color: var(--g3); margin-bottom: 12px;
+}
+.st {
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 700; line-height: 1.1;
+  letter-spacing: -1px; margin-bottom: 40px;
+}
+.st em { font-style: normal; color: var(--accent); }
+.st.p1 em { color: var(--p1); }
+.st.p2 em { color: var(--p2); }
+.st.p3 em { color: var(--p3); }
+
+.bg1 { background: var(--d1); }
+.bg2 { background: var(--bk); }
+.bg3 { background: var(--d2); }
+
+/* GRID */
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+
+/* CARD */
+.card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 12px; padding: 28px;
+}
+.card.p1-border { border-color: rgba(61,139,255,0.2); background: rgba(61,139,255,0.04); }
+.card.p2-border { border-color: rgba(0,229,160,0.2); background: rgba(0,229,160,0.04); }
+.card.p3-border { border-color: rgba(255,140,48,0.2); background: rgba(255,140,48,0.04); }
+.card.warn { border-color: rgba(255,75,75,0.2); background: rgba(255,75,75,0.04); }
+.card-icon { font-size: 24px; margin-bottom: 14px; display: block; }
+.card h4 { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+.card.p1-border h4 { color: var(--p1); }
+.card.p2-border h4 { color: var(--p2); }
+.card.p3-border h4 { color: var(--p3); }
+.card.warn h4 { color: var(--red); }
+.card p { font-size: 13.5px; line-height: 1.7; color: rgba(255,255,255,0.6); }
+
+/* HR */
+.hr { height: 1px; background: rgba(255,255,255,0.06); margin: 44px 0; }
+.hr.accent { background: rgba(0,229,160,0.15); }
+
+/* QUOTE */
+.q {
+  border-left: 3px solid var(--accent);
+  padding: 18px 22px;
+  background: rgba(0,229,160,0.04);
+  border-radius: 0 8px 8px 0;
+  font-style: italic; font-size: 14.5px;
+  line-height: 1.75; color: rgba(255,255,255,0.6);
+  margin: 28px 0;
+}
+.q strong { color: var(--wh); font-style: normal; }
+.q.p1 { border-color: var(--p1); background: rgba(61,139,255,0.04); }
+.q.p3 { border-color: var(--p3); background: rgba(255,140,48,0.04); }
+
+/* FLOW MAP */
+.flow-map {
+  display: flex; align-items: center; gap: 0;
+  background: var(--d2); border-radius: 16px;
+  padding: 32px; overflow-x: auto;
+}
+.fm-block {
+  flex: 1; min-width: 160px; padding: 20px;
+  border-radius: 10px; position: relative;
+  text-align: center;
+}
+.fm-block.fm1 { background: rgba(61,139,255,0.1); border: 1px solid rgba(61,139,255,0.2); }
+.fm-block.fm2 { background: rgba(0,229,160,0.1); border: 1px solid rgba(0,229,160,0.2); }
+.fm-block.fm3 { background: rgba(255,140,48,0.1); border: 1px solid rgba(255,140,48,0.2); }
+.fm-arrow {
+  flex-shrink: 0; padding: 0 12px;
+  font-size: 20px; color: var(--g3);
+}
+.fm-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; margin-bottom: 8px;
+}
+.fm1 .fm-label { color: var(--p1); }
+.fm2 .fm-label { color: var(--p2); }
+.fm3 .fm-label { color: var(--p3); }
+.fm-title { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+.fm-user {
+  font-size: 11px; color: var(--g3); font-family: 'Space Mono', monospace;
+  margin-top: 10px; padding-top: 10px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+/* PART SECTION */
+.part-header {
+  border-radius: 16px; padding: 40px;
+  margin-bottom: 32px; position: relative; overflow: hidden;
+}
+.part-header::after {
+  content: attr(data-part);
+  position: absolute; right: 30px; top: 10px;
+  font-family: 'Space Mono', monospace;
+  font-size: 100px; font-weight: 700;
+  opacity: 0.06; line-height: 1; letter-spacing: -4px;
+}
+.ph1 { background: rgba(61,139,255,0.08); border: 1px solid rgba(61,139,255,0.2); }
+.ph2 { background: rgba(0,229,160,0.07); border: 1px solid rgba(0,229,160,0.2); }
+.ph3 { background: rgba(255,140,48,0.08); border: 1px solid rgba(255,140,48,0.2); }
+.part-num {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px; font-weight: 700; letter-spacing: 3px;
+  text-transform: uppercase; margin-bottom: 10px;
+}
+.ph1 .part-num { color: var(--p1); }
+.ph2 .part-num { color: var(--p2); }
+.ph3 .part-num { color: var(--p3); }
+.part-title { font-size: 32px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.5px; }
+.part-sub { font-size: 15px; color: rgba(255,255,255,0.6); max-width: 580px; line-height: 1.7; }
+.user-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  border-radius: 4px; padding: 5px 12px;
+  font-size: 11px; font-weight: 700;
+  font-family: 'Space Mono', monospace;
+  letter-spacing: 1px; margin-top: 16px;
+}
+.ub1 { background: rgba(61,139,255,0.15); border: 1px solid rgba(61,139,255,0.3); color: var(--p1); }
+.ub2 { background: rgba(0,229,160,0.12); border: 1px solid rgba(0,229,160,0.25); color: var(--p2); }
+.ub3 { background: rgba(255,140,48,0.12); border: 1px solid rgba(255,140,48,0.25); color: var(--p3); }
+
+/* LAYER DETAIL */
+.layer-detail {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px; margin-bottom: 24px;
+}
+.ld-card {
+  border-radius: 10px; padding: 22px;
+}
+.ld-ai { background: rgba(155,111,255,0.08); border: 1px solid rgba(155,111,255,0.2); }
+.ld-cx { background: rgba(255,140,48,0.06); border: 1px solid rgba(255,140,48,0.15); }
+.ld-ux { background: rgba(0,229,160,0.06); border: 1px solid rgba(0,229,160,0.15); }
+.ld-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; margin-bottom: 10px;
+}
+.ld-ai .ld-label { color: var(--pu); }
+.ld-cx .ld-label { color: var(--p3); }
+.ld-ux .ld-label { color: var(--p2); }
+.ld-title { font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+.ld-card ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+.ld-card li {
+  font-size: 13px; color: rgba(255,255,255,0.65);
+  padding-left: 16px; position: relative; line-height: 1.5;
+}
+.ld-card li::before { content: '→'; position: absolute; left: 0; opacity: 0.4; }
+.ld-ai li::before { color: var(--pu); }
+.ld-cx li::before { color: var(--p3); }
+.ld-ux li::before { color: var(--p2); }
+
+/* DECIDE BLOCK */
+.decide-block {
+  background: rgba(255,75,75,0.05);
+  border: 1px solid rgba(255,75,75,0.15);
+  border-radius: 12px; padding: 28px;
+  margin-top: 24px;
+}
+.decide-title {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--red);
+  margin-bottom: 16px;
+  display: flex; align-items: center; gap: 8px;
+}
+.decide-list { display: flex; flex-direction: column; gap: 10px; }
+.decide-item {
+  font-size: 13.5px; color: rgba(255,255,255,0.75);
+  padding: 12px 14px;
+  background: rgba(255,255,255,0.03);
+  border-radius: 6px; line-height: 1.6;
+}
+.decide-item strong { color: var(--wh); }
+.decide-item .owner {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px; color: var(--red); opacity: 0.7;
+  letter-spacing: 1px; display: block; margin-top: 4px;
+}
+
+/* TECH PIPELINE */
+.pipeline { display: flex; flex-direction: column; gap: 0; }
+.pipe-row {
+  display: grid; grid-template-columns: 140px 1fr 160px;
+  gap: 0; border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+.pipe-row.head {
+  background: rgba(0,229,160,0.07);
+  border-bottom: 1px solid rgba(0,229,160,0.1);
+  border-radius: 8px 8px 0 0;
+}
+.pipe-cell { padding: 14px 16px; font-size: 13px; }
+.pipe-row.head .pipe-cell {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--g3);
+}
+.pipe-source { color: var(--accent); font-weight: 700; }
+.pipe-what { color: rgba(255,255,255,0.7); line-height: 1.5; }
+.pipe-who {
+  color: var(--g3); font-family: 'Space Mono', monospace;
+  font-size: 11px; font-weight: 700;
+}
+
+/* SIMULATOR DIAGRAM */
+.sim-flow {
+  background: var(--d2); border-radius: 16px;
+  padding: 32px; position: relative;
+}
+.sim-title {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px; font-weight: 700; letter-spacing: 2px;
+  color: var(--p2); text-transform: uppercase;
+  margin-bottom: 24px;
+}
+.sim-grid { display: grid; grid-template-columns: 1fr 80px 1fr; gap: 0; align-items: center; }
+.sim-side {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 10px; padding: 20px;
+}
+.sim-side-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--g3);
+  margin-bottom: 12px;
+}
+.sim-side.csr { border-color: rgba(0,229,160,0.2); background: rgba(0,229,160,0.04); }
+.sim-side.ai { border-color: rgba(155,111,255,0.2); background: rgba(155,111,255,0.04); }
+.sim-arrow { text-align: center; font-size: 20px; color: var(--g3); display: flex; flex-direction: column; gap: 16px; align-items: center; }
+.sim-msg {
+  background: rgba(255,255,255,0.05);
+  border-radius: 8px; padding: 10px 12px;
+  font-size: 12.5px; color: rgba(255,255,255,0.75);
+  margin-bottom: 8px; line-height: 1.5;
+}
+.sim-msg.ai-msg { background: rgba(155,111,255,0.1); border: 1px solid rgba(155,111,255,0.15); }
+.sim-feedback {
+  background: rgba(0,229,160,0.08);
+  border: 1px solid rgba(0,229,160,0.2);
+  border-radius: 6px; padding: 8px 10px;
+  font-size: 11.5px; color: var(--p2);
+  margin-top: 6px;
+}
+.sim-path-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px; color: var(--g3); letter-spacing: 1px;
+  text-transform: uppercase; margin-top: 16px;
+  padding-top: 12px; border-top: 1px dashed rgba(255,255,255,0.07);
+}
+
+/* TEAM */
+.team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.team-card {
+  border-radius: 12px; padding: 24px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.07);
+  transition: border-color .2s;
+}
+.team-card:hover { border-color: rgba(0,229,160,0.2); }
+.tc-role {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; margin-bottom: 8px;
+}
+.tc-name { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+.tc-title { font-size: 12px; color: var(--g3); font-weight: 500; margin-bottom: 14px; }
+.tc-owns { font-size: 13px; color: rgba(255,255,255,0.65); line-height: 1.6; }
+.tc-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.tc-tag {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.5px;
+  padding: 3px 8px; border-radius: 3px;
+  font-family: 'Space Mono', monospace;
+}
+
+/* ROI DESIGN */
+.roi-equation {
+  background: var(--d2); border-radius: 16px; padding: 40px;
+  text-align: center; margin: 32px 0;
+}
+.roi-eq-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px; letter-spacing: 3px; color: var(--g3);
+  text-transform: uppercase; margin-bottom: 20px;
+}
+.roi-eq {
+  font-family: 'Space Mono', monospace;
+  font-size: clamp(14px, 2.5vw, 22px);
+  font-weight: 700; color: var(--wh);
+  line-height: 1.8;
+}
+.roi-eq .minus { color: var(--red); }
+.roi-eq .divide { color: var(--g3); }
+.roi-eq .result { color: var(--p3); font-size: 1.4em; }
+.roi-eq .bracket { color: var(--g3); }
+
+/* BEFORE BUILD */
+.bb-grid { display: flex; flex-direction: column; gap: 0; border-radius: 12px; overflow: hidden; }
+.bb-row {
+  display: grid; grid-template-columns: 200px 1fr 1fr 120px;
+  gap: 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.bb-row.head { background: var(--d3); }
+.bb-cell { padding: 16px 18px; font-size: 13px; }
+.bb-row.head .bb-cell {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--g3);
+}
+.bb-row:nth-child(even) { background: rgba(255,255,255,0.01); }
+.bb-decision { font-weight: 700; color: var(--wh); }
+.bb-why { color: rgba(255,255,255,0.6); line-height: 1.5; }
+.bb-who-cell { color: var(--accent); font-family: 'Space Mono', monospace; font-size: 12px; font-weight: 700; }
+.bb-block {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px; font-weight: 700; letter-spacing: 1px;
+  padding: 4px 8px; border-radius: 3px;
+  display: inline-block;
+}
+.bb-1 { background: rgba(61,139,255,0.12); color: var(--p1); }
+.bb-2 { background: rgba(0,229,160,0.1); color: var(--p2); }
+.bb-3 { background: rgba(255,140,48,0.1); color: var(--p3); }
+.bb-all { background: rgba(255,255,255,0.06); color: var(--g2); }
+
+/* COMMERCIAL */
+.comm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 32px; }
+.comm-card {
+  border-radius: 12px; padding: 28px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.07);
+}
+.comm-card h4 { font-size: 17px; font-weight: 700; color: var(--accent); margin-bottom: 10px; }
+.comm-card p { font-size: 13.5px; color: rgba(255,255,255,0.6); line-height: 1.7; }
+
+/* STAT ROW */
+.stat-row { display: flex; gap: 20px; flex-wrap: wrap; margin: 32px 0; }
+.stat { flex: 1; min-width: 120px; border-radius: 10px; padding: 22px; }
+.stat.s1 { background: rgba(61,139,255,0.1); border: 1px solid rgba(61,139,255,0.2); }
+.stat.s2 { background: rgba(0,229,160,0.08); border: 1px solid rgba(0,229,160,0.2); }
+.stat.s3 { background: rgba(255,140,48,0.08); border: 1px solid rgba(255,140,48,0.2); }
+.stat.sd { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); }
+.stat-n { font-family: 'Space Mono', monospace; font-size: 36px; font-weight: 700; line-height: 1; margin-bottom: 4px; }
+.s1 .stat-n { color: var(--p1); }
+.s2 .stat-n { color: var(--p2); }
+.s3 .stat-n { color: var(--p3); }
+.sd .stat-n { color: var(--wh); }
+.stat-l { font-size: 12px; color: var(--g3); font-weight: 500; }
+
+/* FAST/SLOW */
+.dual-path {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+  margin-top: 24px;
+}
+.path {
+  border-radius: 10px; padding: 24px;
+}
+.path-fast { background: rgba(0,229,160,0.07); border: 1px solid rgba(0,229,160,0.2); }
+.path-slow { background: rgba(155,111,255,0.07); border: 1px solid rgba(155,111,255,0.2); }
+.path-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; margin-bottom: 8px;
+}
+.path-fast .path-label { color: var(--p2); }
+.path-slow .path-label { color: var(--pu); }
+.path-title { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+.path-fast .path-title { color: var(--p2); }
+.path-slow .path-title { color: var(--pu); }
+.path p { font-size: 13px; color: rgba(255,255,255,0.65); line-height: 1.6; }
+
+/* FOOTER */
+footer {
+  background: var(--d1);
+  border-top: 1px solid rgba(0,229,160,0.1);
+  padding: 60px 80px;
+  display: flex; justify-content: space-between; align-items: flex-start;
+  flex-wrap: wrap; gap: 32px;
+}
+.fl { font-family: 'Space Mono', monospace; font-size: 20px; font-weight: 700; color: var(--accent); }
+.fls { font-size: 12px; color: var(--g3); margin-top: 4px; }
+.fc h5 { font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 2px; color: var(--g3); text-transform: uppercase; margin-bottom: 10px; }
+.fc p { font-size: 12.5px; color: var(--g3); line-height: 1.7; }
+
+@media(max-width:900px){
+  section { padding: 56px 24px; }
+  .cover { padding: 100px 24px 56px; }
+  nav { padding: 0 24px; }
+  nav a { display: none; }
+  .g2,.g3,.layer-detail,.team-grid,.dual-path,.comm-grid { grid-template-columns: 1fr; }
+  .sim-grid { grid-template-columns: 1fr; }
+  .bb-row { grid-template-columns: 1fr 1fr; }
+  footer { padding: 48px 24px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">QA<span>HERO</span></div>
+  <a href="#problem">Problem</a>
+  <a href="#overview">Overview</a>
+  <a href="#part1">Part 1</a>
+  <a href="#part2">Part 2</a>
+  <a href="#part3">Part 3</a>
+  <a href="#architecture">Architecture</a>
+  <a href="#team">Team</a>
+  <a href="#decisions">Decisions</a>
+</nav>
+
+<!-- ══════ COVER ══════ -->
+<div class="cover">
+  <div class="cover-grid"></div>
+  <div class="cover-glow"></div>
+  <div class="cover-tag">⚡ Product Specification · v1.0 · 2026</div>
+  <h1>QA<br><span class="accent">HERO</span></h1>
+  <p class="cover-sub">
+    The first end-to-end quality intelligence system that <strong>diagnoses</strong> CSR performance, <strong>trains</strong> individual agents with personalized AI-powered content, and <strong>measures</strong> whether that training actually changed outcomes — with a closed ROI loop.
+  </p>
+  <div class="cover-pills">
+    <div class="pill pill-1">PART 1 — Intelligence Dashboard</div>
+    <div class="pill pill-2">PART 2 — Training Engine</div>
+    <div class="pill pill-3">PART 3 — ROI Loop</div>
+  </div>
+  <div class="cover-meta">
+    <div class="cm"><strong>3</strong><span>Integrated layers</span></div>
+    <div class="cm"><strong>2</strong><span>Primary user types</span></div>
+    <div class="cm"><strong>∞</strong><span>LOBs it can serve</span></div>
+    <div class="cm"><strong>1</strong><span>Closed ROI loop</span></div>
+  </div>
+</div>
+
+<!-- ══════ THE PROBLEM ══════ -->
+<section class="bg1" id="problem">
+  <div class="sl">Why This Exists</div>
+  <h2 class="st">QA today is a <em>one-way street.</em></h2>
+
+  <p style="font-size:17px;color:rgba(255,255,255,.65);max-width:600px;margin-bottom:40px;line-height:1.8;">
+    Quality audits happen. Reports are generated. Training sessions are scheduled. But the loop never closes. Nobody knows whether the training changed anything — because the data to measure it is never connected to the action that prompted it.
+  </p>
+
+  <div class="g3">
+    <div class="card warn">
+      <span class="card-icon">🔍</span>
+      <h4>Diagnosis without direction</h4>
+      <p>QA Managers identify errors but produce generic reports. The CSR gets a score — not a specific understanding of what to change and how. Generic feedback produces generic improvement, which produces no measurable result.</p>
+    </div>
+    <div class="card warn">
+      <span class="card-icon">📋</span>
+      <h4>Training without personalization</h4>
+      <p>L&D builds cohort training sessions based on aggregate patterns. The agent who struggles with empathy gets the same session as the agent who struggles with resolution. One-size training fits no one well.</p>
+    </div>
+    <div class="card warn">
+      <span class="card-icon">📊</span>
+      <h4>ROI that nobody can prove</h4>
+      <p>Leadership asks: "did the training work?" The honest answer is always: "we think so." There is no system that connects what was trained, how thoroughly it was absorbed, and what changed in the real metrics afterward.</p>
+    </div>
+  </div>
+
+  <div class="q" style="margin-top:40px;">
+    <strong>The insight that makes QA Hero possible:</strong> The Universal Checklist already exists. QA Managers across all LOBs have already built the scoring standard. QA Hero does not invent a new quality framework — it automates the scoring, uses it to personalize training, and closes the loop to measure whether training worked. The foundation is already built. The system around it is what's missing.
+  </div>
+</section>
+
+<!-- ══════ OVERVIEW MAP ══════ -->
+<section class="bg2" id="overview">
+  <div class="sl">System Architecture</div>
+  <h2 class="st">Three parts.<br><em>One closed loop.</em></h2>
+
+  <p style="font-size:16px;color:rgba(255,255,255,.6);max-width:560px;margin-bottom:36px;line-height:1.75;">
+    Each part has a different primary user, a different AI architecture, and a different success metric. They are designed to work together — but each must be built to stand independently so the system can be deployed modularly for external clients.
+  </p>
+
+  <div class="flow-map">
+    <div class="fm-block fm1">
+      <div class="fm-label">Part 1</div>
+      <div class="fm-title">Intelligence<br>Dashboard</div>
+      <p style="font-size:12px;color:rgba(255,255,255,.5);line-height:1.5;margin-top:8px;">Scores every ticket against the Universal Checklist. Surfaces patterns. Generates strategic analysis.</p>
+      <div class="fm-user">👤 Managers + Directors</div>
+    </div>
+    <div class="fm-arrow">→</div>
+    <div class="fm-block fm2">
+      <div class="fm-label">Part 2</div>
+      <div class="fm-title">Training<br>Engine</div>
+      <p style="font-size:12px;color:rgba(255,255,255,.5);line-height:1.5;margin-top:8px;">Takes Part 1 diagnoses → builds personalized training content + real-time simulator for each CSR.</p>
+      <div class="fm-user">👤 CSRs (primary) · L&D team</div>
+    </div>
+    <div class="fm-arrow">→</div>
+    <div class="fm-block fm3">
+      <div class="fm-label">Part 3</div>
+      <div class="fm-title">ROI<br>Loop</div>
+      <p style="font-size:12px;color:rgba(255,255,255,.5);line-height:1.5;margin-top:8px;">Applies Part 1 scoring to post-training tickets. Compares to control group. Closes the loop with a defensible ROI number.</p>
+      <div class="fm-user">👤 Managers + Directors</div>
+    </div>
+  </div>
+
+  <div style="background:var(--d2);border-radius:12px;padding:24px;margin-top:20px;display:flex;gap:24px;align-items:center;flex-wrap:wrap;">
+    <div style="font-family:'Space Mono',monospace;font-size:10px;font-weight:700;letter-spacing:2px;color:var(--g3);text-transform:uppercase;">Key design principle:</div>
+    <div style="font-size:14px;color:rgba(255,255,255,.7);flex:1;line-height:1.6;">Part 2 output <strong style="color:var(--p2);">(CSR training scores + simulator results)</strong> feeds Part 3 automatically. CSRs never see the ROI dashboard. Managers never see individual simulator sessions. The data flows between parts, but the user experience of each part is designed exclusively for its primary user.</div>
+  </div>
+</section>
+
+<!-- ══════ PART 1 ══════ -->
+<section class="bg1" id="part1">
+  <div class="sl">Part 1</div>
+  <div class="part-header ph1" data-part="01">
+    <div class="part-num">01 — Intelligence Layer</div>
+    <div class="part-title">Intelligence Dashboard + AI Agent</div>
+    <div class="part-sub">Transforms every support ticket into a structured quality signal — surfacing patterns, generating strategic analysis, and answering complex diagnostic questions in natural language.</div>
+    <div class="user-badge ub1">👤 Primary User: QA Managers · LOB Directors</div>
+  </div>
+
+  <div class="q p1">
+    <strong>What already exists (do not rebuild):</strong> The Universal Checklist — built by QA Managers across all LOBs. This is the scoring framework. Part 1 does not define what "quality" means. It automates the measurement of quality against a standard that already exists and is already trusted by the people who will use the output.
+  </div>
+
+  <h3 style="font-size:20px;font-weight:700;color:var(--p1);margin-bottom:16px;">What Part 1 does</h3>
+  <div class="g3" style="margin-bottom:32px;">
+    <div class="card p1-border">
+      <span class="card-icon">🤖</span>
+      <h4>Automated ticket scoring</h4>
+      <p>AI reads every ticket and scores it against Universal Checklist dimensions (empathy, technical accuracy, resolution, compliance, procedure). Produces a score per dimension — not a single overall number. Runs continuously, not on-demand.</p>
+    </div>
+    <div class="card p1-border">
+      <span class="card-icon">📊</span>
+      <h4>Dashboard with drill-down</h4>
+      <p>Managers see team-level patterns: which dimensions are failing most? Which CSRs? Which ticket types? Which shifts? Designed for strategic decision-making — not for operational monitoring of individual calls.</p>
+    </div>
+    <div class="card p1-border">
+      <span class="card-icon">💬</span>
+      <h4>AI Agent for strategic questions</h4>
+      <p>Manager types: "What are the top 3 quality issues in Delivery BR this month and which CSRs are driving them?" Agent reads the data, reasons over it, and produces a structured strategic analysis — not a chart, a recommendation.</p>
+    </div>
+  </div>
+
+  <div class="layer-detail">
+    <div class="ld-card ld-ai">
+      <div class="ld-label">AI Perspective · Harrison Chase</div>
+      <div class="ld-title">Architecture decisions</div>
+      <ul>
+        <li>Scoring engine: one model per checklist dimension or one model with multi-output? Start with one unified model — split only if dimension-specific accuracy falls below 85%</li>
+        <li>Validate scoring accuracy against human auditors before any downstream use. Target: 85%+ concordance on 200 randomly sampled tickets</li>
+        <li>AI Agent uses RAG over scored ticket data — not raw tickets. Query the structured output, not the raw text. Faster, cheaper, more reliable</li>
+        <li>Agent tool: one tool that queries BigQuery aggregated table. One tool. Not five. Simple agents fail less</li>
+      </ul>
+    </div>
+    <div class="ld-card ld-cx">
+      <div class="ld-label">CX Perspective · Jeanne Bliss</div>
+      <div class="ld-title">What managers actually need</div>
+      <ul>
+        <li>The dashboard must answer: "what do I do with this information?" Every metric must connect to an action — not just a measurement</li>
+        <li>Directors want trend and benchmark. Managers want individual and actionable. Two different views, same data</li>
+        <li>Reports that take more than 2 minutes to read will not be read. Stepha must validate report length with Nathan and Dennis before finalizing format</li>
+        <li>The AI Agent replaces the request to the data team: "I used to email André Lima for this analysis — now I just ask the agent"</li>
+      </ul>
+    </div>
+    <div class="ld-card ld-ux">
+      <div class="ld-label">Before building</div>
+      <div class="ld-title">What must be true first</div>
+      <ul>
+        <li>João delivers scored ticket data in BigQuery with T-1 refresh before any interface work begins</li>
+        <li>Human validation of AI scoring accuracy: Stepha + QA Managers audit 200 tickets together and agree the score is correct</li>
+        <li>Dashboard wireframe reviewed by at least 2 QA Managers before Stepha builds it in Claude Code</li>
+        <li>AI Agent golden set: 20+ examples of good questions and good answers validated by Tefa before agent goes live</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="decide-block">
+    <div class="decide-title">⚠ Decisions needed before building Part 1</div>
+    <div class="decide-list">
+      <div class="decide-item">
+        <strong>Which checklist dimensions get scored by AI in v1?</strong> The Universal Checklist may have 20+ items. The AI scoring model for v1 should cover the 5–7 dimensions with highest strategic impact — not all of them simultaneously. Which dimensions matter most for Delivery BR?
+        <span class="owner">OWNER: Tefa + QA Managers from each LOB · Timeline: Week 1</span>
+      </div>
+      <div class="decide-item">
+        <strong>What is the acceptable accuracy threshold before Part 1 feeds Part 2?</strong> If the scoring model says a CSR failed on empathy but is wrong 20% of the time, the training recommendations built on that diagnosis will be wrong 20% of the time. Define the minimum accuracy bar before Part 1 output is trusted downstream.
+        <span class="owner">OWNER: Stepha + Tefa + Brayan · Timeline: Week 2</span>
+      </div>
+      <div class="decide-item">
+        <strong>What does a "strategic report" look like for a LOB Director vs a QA Manager?</strong> These are two different formats for two different decision types. Both need to be wireframed and approved before Stepha builds the dashboard.
+        <span class="owner">OWNER: Letícia + Tefa · Timeline: Week 2</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ PART 2 ══════ -->
+<section class="bg2" id="part2">
+  <div class="sl">Part 2</div>
+  <div class="part-header ph2" data-part="02">
+    <div class="part-num">02 — Training Engine</div>
+    <div class="part-title">Personalized Content + Real-Time Simulator</div>
+    <div class="part-sub">Takes the individual diagnostic from Part 1 and turns it into a training experience designed specifically for that CSR's error patterns — accessible during breaks, engaging by design, and measured automatically.</div>
+    <div class="user-badge ub2">👤 Primary User: CSRs · L&D Team (Tefa, Adham, María) own the design</div>
+  </div>
+
+  <div style="background:rgba(0,229,160,0.06);border:1px solid rgba(0,229,160,0.15);border-radius:12px;padding:24px;margin-bottom:32px;">
+    <div style="font-family:'Space Mono',monospace;font-size:10px;font-weight:700;letter-spacing:2px;color:var(--p2);text-transform:uppercase;margin-bottom:10px;">THE MOST IMPORTANT DESIGN PRINCIPLE FOR PART 2</div>
+    <p style="font-size:15px;color:rgba(255,255,255,.8);line-height:1.75;">The CSR is the primary user — and no one asked them to use this. It is not mandatory. It lives during their breaks. <strong style="color:var(--wh)">If it feels like a test, they will not use it. If it feels like a game they can win, they will come back.</strong> Every decision about Part 2 — format, tone, feedback framing, scoring, progression — must be filtered through this lens before it is finalized. María owns this lens.</p>
+  </div>
+
+  <h3 style="font-size:22px;font-weight:700;color:var(--p2);margin-bottom:24px;">Part 2A — Personalized Training Content</h3>
+
+  <div class="g2" style="margin-bottom:32px;">
+    <div class="card p2-border">
+      <span class="card-icon">📝</span>
+      <h4>What it produces</h4>
+      <p>Based on the CSR's specific error patterns from Part 1 scoring, the system generates: a personalized learning path (which modules to complete and in what order), presentation content covering the specific gaps identified, and scenario-based exercises matching the types of tickets where errors were detected.</p>
+    </div>
+    <div class="card p2-border">
+      <span class="card-icon">🎯</span>
+      <h4>What makes it different from standard training</h4>
+      <p>A CSR who fails on empathy and procedure does not see the technical accuracy module. A CSR who fails on resolution does not see the empathy module. The content is generated specifically for the error pattern of that individual — not assembled from a catalog of generic materials.</p>
+    </div>
+  </div>
+
+  <div class="layer-detail" style="margin-bottom:40px;">
+    <div class="ld-card ld-ai">
+      <div class="ld-label">AI Build · Adham + Stepha</div>
+      <div class="ld-title">How the content is generated</div>
+      <ul>
+        <li>Input: CSR error profile from Part 1 (which dimensions failed, severity, example tickets)</li>
+        <li>Model generates a structured learning brief: what the CSR needs to learn, why it matters, common mistakes for this error type</li>
+        <li>Content is generated in the CSR's language and adapted to the LOB context (Delivery, Mobility, Fintech)</li>
+        <li>Presentation format: clear, visual, short. Maximum 5 slides per module. CSR must be able to finish one module in a 15-minute break</li>
+      </ul>
+    </div>
+    <div class="ld-card ld-cx">
+      <div class="ld-label">L&D Design · Tefa</div>
+      <div class="ld-title">What good content looks like</div>
+      <ul>
+        <li>Tefa defines the pedagogical framework before Adham and Stepha build the generation logic</li>
+        <li>Each module must have: context (why this matters), example (what good looks like), anti-example (common mistake), practice prompt</li>
+        <li>Content must reference real scenarios from the CSR's own LOB — not generic hypotheticals</li>
+        <li>Tefa approves a golden set of 10+ excellent module examples before the generation model is calibrated</li>
+      </ul>
+    </div>
+    <div class="ld-card ld-ux">
+      <div class="ld-label">UX Design · María</div>
+      <div class="ld-title">How the CSR experiences it</div>
+      <ul>
+        <li>The CSR sees their learning path as a visual trail — modules completed, modules remaining, a progress indicator that feels like progress, not like a to-do list</li>
+        <li>No percentages of failure. No scores visible until after the first full module is completed</li>
+        <li>The tone of all content is: "here is what you will be great at after this" — not "here is what you got wrong"</li>
+        <li>Mobile-first design: the CSR accesses this on their phone during breaks, not on a desktop during a scheduled session</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 style="font-size:22px;font-weight:700;color:var(--p2);margin-bottom:20px;">Part 2B — Real-Time Simulator</h3>
+
+  <p style="font-size:15px;color:rgba(255,255,255,.65);max-width:640px;margin-bottom:28px;line-height:1.75;">The simulator places the CSR in a conversation with a simulated customer — a realistic scenario matching the exact type of ticket where they tend to make errors. AI plays the customer role and evaluates the CSR's responses in real time, providing feedback that feels like coaching, not grading.</p>
+
+  <div class="sim-flow">
+    <div class="sim-title">Simulator Interaction Flow — CSR Experience</div>
+    <div class="sim-grid">
+      <div class="sim-side csr">
+        <div class="sim-side-label">CSR (real person)</div>
+        <div class="sim-msg">Hi, my order is 45 minutes late and I'm really frustrated. I needed this for an important meeting.</div>
+        <div class="sim-msg">I understand that must be frustrating. Let me check what happened with your order right now.</div>
+        <div class="sim-feedback">✓ Good: acknowledged the feeling before moving to action</div>
+        <div class="sim-msg">I can see there was a delay at the restaurant. I'm going to apply a credit to your account right now as compensation.</div>
+        <div class="sim-feedback">💡 Tip: before applying the credit, confirm the order is still coming — the user needs to know it will arrive</div>
+      </div>
+      <div class="sim-arrow">
+        <span>←→</span>
+        <span style="font-size:11px;color:var(--g3);text-align:center;font-family:'Space Mono',monospace;letter-spacing:1px;">LIVE<br>EXCHANGE</span>
+        <span>←→</span>
+      </div>
+      <div class="sim-side ai">
+        <div class="sim-side-label">AI plays the customer</div>
+        <div class="sim-msg ai-msg">Hi, my order is 45 minutes late and I'm really frustrated. I needed this for an important meeting.</div>
+        <div style="height:40px;"></div>
+        <div class="sim-msg ai-msg">Ok, but is my order actually coming? I don't want to wait another hour for nothing.</div>
+        <div style="height:20px;"></div>
+        <div class="sim-msg ai-msg">Ok, what credit? How much? When does it appear?</div>
+        <div class="sim-path-label">Fast path model: response + micro-feedback &lt;1 second</div>
+      </div>
+    </div>
+    <div class="dual-path">
+      <div class="path path-fast">
+        <div class="path-label">Fast Path — Real-Time Experience</div>
+        <div class="path-title">During the session</div>
+        <p>Small, fast model. Generates the simulated customer's responses and delivers micro-feedback after each CSR message. Response time must be under 1 second — any longer breaks the conversational immersion. Feedback is brief: one positive, one suggestion, maximum. Not a paragraph.</p>
+      </div>
+      <div class="path path-slow">
+        <div class="path-label">Slow Path — Post-Session Analysis</div>
+        <div class="path-title">After the session ends</div>
+        <p>Larger reasoning model. Reads the full session transcript and produces a structured performance report: patterns across the session (not per-message), comparison to previous sessions, specific improvement recommendations. This output feeds Part 3 — the manager never sees the session itself, only the aggregate progress report.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="layer-detail" style="margin-top:24px;">
+    <div class="ld-card ld-ai">
+      <div class="ld-label">AI Build · Adham + Stepha</div>
+      <div class="ld-title">Technical requirements</div>
+      <ul>
+        <li>Two models, two purposes: fast path (response generation + micro-feedback, &lt;1s) and slow path (session analysis, runs post-session)</li>
+        <li>Customer persona library: each LOB has 5–10 pre-built customer personas with distinct emotional tones (frustrated, confused, aggressive, satisfied-but-testing). Adham builds these personas with Tefa</li>
+        <li>Scenario matching: simulator selects the scenario type based on the CSR's Part 1 error profile — if the CSR fails on late delivery handling, the simulator runs late delivery scenarios</li>
+        <li>Session output: structured JSON with scores per dimension, key moments flagged, comparison to CSR's baseline — this feeds Part 3 automatically</li>
+      </ul>
+    </div>
+    <div class="ld-card ld-cx">
+      <div class="ld-label">L&D Design · Tefa + Adham</div>
+      <div class="ld-title">Scenario design</div>
+      <ul>
+        <li>Scenarios are built from real anonymized tickets — not invented hypotheticals. The CSR recognizes the situation type</li>
+        <li>Each scenario has a difficulty level: beginner (cooperative customer, clear resolution path), intermediate (frustrated customer, ambiguous situation), advanced (escalation-prone customer, policy conflict)</li>
+        <li>The CSR progresses through difficulty levels as simulator scores improve — never starts at advanced</li>
+        <li>Tefa and Adham define what "passing" looks like per scenario before the evaluation model is calibrated</li>
+      </ul>
+    </div>
+    <div class="ld-card ld-ux">
+      <div class="ld-label">UX Design · María</div>
+      <div class="ld-title">Making the CSR want to return</div>
+      <ul>
+        <li>Simulator must feel like a game. Session starts with: "Ready? Your customer is waiting." Not "Begin training simulation."</li>
+        <li>Progress is shown as a streak — "3 sessions this week" — not as a deficit — "7 sessions remaining in your plan"</li>
+        <li>After each session: one clear "best moment" highlighted before any areas for improvement are shown. Win before critique.</li>
+        <li>Scores from simulator sessions are never visible to managers directly. CSRs know this explicitly — it is communicated on the first login screen. Privacy = trust = usage</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="decide-block">
+    <div class="decide-title">⚠ Decisions needed before building Part 2</div>
+    <div class="decide-list">
+      <div class="decide-item">
+        <strong>What is the exact policy on data privacy for CSRs?</strong> Which data from simulator sessions goes to managers? Which stays private to the CSR? This policy must be written, approved by HR, and communicated to CSRs before the product launches. If CSRs do not trust the privacy policy, they will not use the simulator.
+        <span class="owner">OWNER: Tefa + HR + Letícia · Timeline: Before any pilot</span>
+      </div>
+      <div class="decide-item">
+        <strong>Are scenarios built from real anonymized tickets or synthetic?</strong> Real cases are more effective for training. Synthetic cases are legally safer. If using real cases, what is the anonymization standard and who approves the anonymization process?
+        <span class="owner">OWNER: Adham + Tefa + Legal · Timeline: Week 2</span>
+      </div>
+      <div class="decide-item">
+        <strong>What is the minimum viable scenario library for launch?</strong> The simulator needs scenarios before it can run. Adham and Tefa must define: how many scenarios, how many LOBs, how many difficulty levels for the v1 launch. Trying to cover all LOBs on day one will delay the launch indefinitely.
+        <span class="owner">OWNER: Tefa + Adham · Recommendation: Delivery BR only, 3 scenario types, 2 difficulty levels for v1</span>
+      </div>
+      <div class="decide-item">
+        <strong>What does Part 2 output look like for Part 3?</strong> The slow-path model produces a session report in JSON. That JSON feeds Part 3's ROI calculation. Letícia needs to define exactly which fields Part 3 needs — before Stepha builds the output schema. If the schema changes after Part 3 is built, both need to be rebuilt.
+        <span class="owner">OWNER: Letícia + Stepha · Timeline: Week 3 (before any build)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ PART 3 ══════ -->
+<section class="bg1" id="part3">
+  <div class="sl">Part 3</div>
+  <div class="part-header ph3" data-part="03">
+    <div class="part-num">03 — ROI Loop</div>
+    <div class="part-title">The Closed Loop — Did Training Actually Work?</div>
+    <div class="part-sub">Applies the same Part 1 scoring engine to post-training tickets, compares results against a control group, and produces a defensible ROI number that tells management exactly what the training investment returned — and whether training or something else caused the change.</div>
+    <div class="user-badge ub3">👤 Primary User: QA Managers · LOB Directors · Letícia (design owner)</div>
+  </div>
+
+  <div class="q p3">
+    <strong>Andrew Ng's warning on attribution:</strong> "If a CSR's CSAT improves after training, how do you know the training caused it? Maybe the product got better. Maybe they got easier tickets. Maybe they just became more experienced with time. Without a control group, you have a correlation — not a proof. And leadership will ask."
+  </div>
+
+  <h3 style="font-size:20px;font-weight:700;color:var(--p3);margin-bottom:20px;">The ROI equation</h3>
+
+  <div class="roi-equation">
+    <div class="roi-eq-label">ROI Calculation Logic — Letícia's Design</div>
+    <div class="roi-eq">
+      <span class="result">ROI</span> <span class="divide">=</span>
+      <span class="bracket">( </span>
+      <span>Score Δ trained group</span> <span class="minus"> − </span> <span>Score Δ control group</span>
+      <span class="bracket"> )</span><br>
+      <span class="divide">measured across:</span>
+      Recontact Rate · CSAT · AHT<br>
+      <span style="font-size:0.6em;color:var(--g3);">over 30 days post-training · minimum sample: 50 CSRs per group</span>
+    </div>
+  </div>
+
+  <div class="g2" style="margin-bottom:32px;">
+    <div class="card p3-border">
+      <span class="card-icon">🧪</span>
+      <h4>A/B test design — Letícia</h4>
+      <p>Two groups of CSRs with similar error profiles from Part 1. Treatment group: receives personalized training (Part 2). Control group: receives only the standard protocol, no QA Hero training. Both groups are scored by Part 1 for 30 days post-training period. The delta between groups = the training effect. Without control group, the number is not credible.</p>
+    </div>
+    <div class="card p3-border">
+      <span class="card-icon">📈</span>
+      <h4>What managers see</h4>
+      <p>A dashboard showing: per-CSR improvement in each quality dimension, team-level improvement trend, and a single ROI number expressed in business terms — "CSRs who completed the empathy training module reduced recontact by X% over 30 days compared to the control group." Clear, specific, defensible.</p>
+    </div>
+  </div>
+
+  <div class="layer-detail">
+    <div class="ld-card ld-ai">
+      <div class="ld-label">AI + Data · Brayan + João</div>
+      <div class="ld-title">Technical requirements</div>
+      <ul>
+        <li>Part 1 scoring engine runs on post-training tickets for all CSRs (both groups). The same model — no recalibration — so scores are comparable</li>
+        <li>Brayan designs the A/B assignment query: randomized by CSR ID within similar error-profile buckets (not fully random — must control for baseline performance)</li>
+        <li>João builds the pipeline that connects Part 2 session output → Part 3 dashboard automatically. No manual data transfer</li>
+        <li>Statistical significance check: Brayan runs a significance test before any result is presented to leadership. If N is too small, the report says so explicitly</li>
+      </ul>
+    </div>
+    <div class="ld-card ld-cx">
+      <div class="ld-label">ROI Design · Letícia</div>
+      <div class="ld-title">What the report must prove</div>
+      <ul>
+        <li>Three metrics only: recontact rate, CSAT, AHT. One chart per metric. No decorative data</li>
+        <li>Each result must include: the change, the comparison to control, the confidence level, and the sample size. No result without these four elements</li>
+        <li>When a result is not statistically significant: the report says "inconclusive — increase sample size to X" rather than hiding the number or overinterpreting it</li>
+        <li>Letícia must build the ROI report template before Stepha builds the Part 3 interface — the template defines the data schema</li>
+      </ul>
+    </div>
+    <div class="ld-card ld-ux">
+      <div class="ld-label">Presentation · Letícia + Stepha</div>
+      <div class="ld-title">Who reads what, when</div>
+      <ul>
+        <li>QA Manager view: per-CSR table — who completed training, progress in content, simulator score trend, real-world metric delta</li>
+        <li>Director view: team aggregate — overall training ROI, top-performing modules, recommended next training priority</li>
+        <li>Monthly cadence: report is generated automatically on the 1st of each month for the previous month's cohort</li>
+        <li>Alert logic: if a CSR's real-world score degrades after training, the system flags it for the manager — not silently</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="decide-block">
+    <div class="decide-title">⚠ Decisions needed before building Part 3</div>
+    <div class="decide-list">
+      <div class="decide-item">
+        <strong>What is the minimum sample size for a statistically valid A/B test result?</strong> Brayan must calculate this before the pilot. If Delivery BR has 40 CSRs, can we get a valid result? If not, Part 3 launches with a "preliminary result" framing — not a definitive ROI number.
+        <span class="owner">OWNER: Brayan + Letícia · Timeline: Week 3</span>
+      </div>
+      <div class="decide-item">
+        <strong>How long after training do we measure?</strong> 7 days? 30 days? 60 days? The measurement window must be defined before the pilot starts — changing it afterward makes the result meaningless. The churn curve data (Day 30 = 93.6% of natural returns) gives a framework for thinking about this for CX metrics too.
+        <span class="owner">OWNER: Letícia + Tefa · Recommendation: 30 days minimum · Timeline: Week 2</span>
+      </div>
+      <div class="decide-item">
+        <strong>Exactly which fields does Part 3 need from Part 2's output?</strong> Letícia defines this. Stepha builds the Part 2 output schema to match. This conversation happens in Week 3 — before any Part 2 build is finalized.
+        <span class="owner">OWNER: Letícia + Stepha · Timeline: Week 3 (joint session, 90 min)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ DATA ARCHITECTURE ══════ -->
+<section class="bg2" id="architecture">
+  <div class="sl">Technical Architecture</div>
+  <h2 class="st">How the <em>data flows.</em></h2>
+
+  <p style="font-size:16px;color:rgba(255,255,255,.6);max-width:560px;margin-bottom:36px;line-height:1.75;">
+    Three parts, one shared data layer. João builds and maintains the pipelines. Stepha builds the application logic in Claude Code. The parts are designed to be independently deployable — but the data must flow between them automatically.
+  </p>
+
+  <div style="border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.06);">
+    <div class="pipe-row head">
+      <div class="pipe-cell">Data source</div>
+      <div class="pipe-cell">What it contains · How it's processed</div>
+      <div class="pipe-cell">Owner</div>
+    </div>
+    <div class="pipe-row">
+      <div class="pipe-cell pipe-source">Hive (tickets)</div>
+      <div class="pipe-cell pipe-what">Raw support tickets for all LOBs. João builds the extract pipeline: ticket ID, agent ID, timestamp, transcript or structured fields, channel. Refresh: T-1 daily at 6AM. This is the source that feeds the Part 1 scoring model.</div>
+      <div class="pipe-cell pipe-who">João</div>
+    </div>
+    <div class="pipe-row">
+      <div class="pipe-cell pipe-source">Universal Checklist</div>
+      <div class="pipe-cell pipe-what">Scoring dimensions and rubric defined by QA Managers. Already exists. Stepha imports this as the evaluation framework for the AI scoring model. Checklist updates flow automatically — any change to the checklist propagates to the scoring model in the next daily run.</div>
+      <div class="pipe-cell pipe-who">Tefa + QA Managers → Stepha</div>
+    </div>
+    <div class="pipe-row">
+      <div class="pipe-cell pipe-source">scored_tickets table</div>
+      <div class="pipe-cell pipe-what">Part 1 output. One row per ticket per dimension scored. Columns: ticket_id, agent_id, lob, date, dimension, score, confidence, flag_for_review. This table feeds both the dashboard and the CSR diagnostic. T-1 refresh. Validated against human audit before going live.</div>
+      <div class="pipe-cell pipe-who">Stepha (model) + João (pipeline)</div>
+    </div>
+    <div class="pipe-row">
+      <div class="pipe-cell pipe-source">agent_profile table</div>
+      <div class="pipe-cell pipe-what">Aggregated per-CSR performance. One row per agent per week. Columns: agent_id, lob, week, dimension_scores[], trend_vs_previous_week, training_priority_flag. This is what Part 2 reads to generate the personalized learning path. Brayan writes the aggregation query.</div>
+      <div class="pipe-cell pipe-who">Brayan (query) + João (pipeline)</div>
+    </div>
+    <div class="pipe-row">
+      <div class="pipe-cell pipe-source">training_sessions table</div>
+      <div class="pipe-cell pipe-what">Part 2 output. One row per simulator session. Columns: agent_id, session_date, scenario_type, dimension_scores[], slow_path_report (JSON), content_modules_completed[]. This feeds Part 3 automatically — no manual transfer. Letícia defines the exact schema in Week 3.</div>
+      <div class="pipe-cell pipe-who">Stepha (build) + Letícia (schema)</div>
+    </div>
+    <div class="pipe-row">
+      <div class="pipe-cell pipe-source">roi_results table</div>
+      <div class="pipe-cell pipe-what">Part 3 output. One row per cohort per measurement period. Columns: cohort_id, treatment_group_delta[], control_group_delta[], p_value_per_metric, sample_size, measurement_window_days, report_generated_date. Source for the manager/director dashboard. Generated monthly automatically.</div>
+      <div class="pipe-cell pipe-who">Brayan (A/B logic) + Letícia (schema) + João (pipeline)</div>
+    </div>
+    <div class="pipe-row" style="border-bottom:none;background:rgba(0,229,160,.04);">
+      <div class="pipe-cell" style="color:var(--p2);font-weight:700;font-family:'Space Mono',monospace;font-size:12px;">Claude Code</div>
+      <div class="pipe-cell pipe-what" style="color:rgba(255,255,255,.8);">Stepha builds all application logic in Claude Code: Part 1 scoring pipeline, Part 2 content generation + simulator interface, Part 3 dashboard + ROI calculator. João builds and maintains the data pipelines. Stepha consumes them via SQL queries, never directly modifying the pipeline architecture.</div>
+      <div class="pipe-cell pipe-who">Stepha (app) + João (data)</div>
+    </div>
+  </div>
+
+  <div class="stat-row" style="margin-top:32px;">
+    <div class="stat s1">
+      <div class="stat-n">&lt;1s</div>
+      <div class="stat-l">Simulator fast-path response target</div>
+    </div>
+    <div class="stat s2">
+      <div class="stat-n">T-1</div>
+      <div class="stat-l">Dashboard data freshness (6AM daily)</div>
+    </div>
+    <div class="stat s3">
+      <div class="stat-n">85%</div>
+      <div class="stat-l">Minimum AI scoring accuracy vs human audit</div>
+    </div>
+    <div class="stat sd">
+      <div class="stat-n">0</div>
+      <div class="stat-l">Manual data transfers between parts</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ TEAM ══════ -->
+<section class="bg1" id="team">
+  <div class="sl">The Team</div>
+  <h2 class="st">Who owns <em>what.</em></h2>
+
+  <p style="font-size:16px;color:rgba(255,255,255,.6);max-width:580px;margin-bottom:36px;line-height:1.75;">Seven people. Each one owns a specific piece. The rule: no one builds anything that another person hasn't designed first. Design precedes build. Always.</p>
+
+  <div class="team-grid">
+
+    <div class="team-card">
+      <div class="tc-role" style="color:var(--p2);">AI + Engineering</div>
+      <div class="tc-name">Stepha</div>
+      <div class="tc-title">Builder — Claude Code</div>
+      <div class="tc-owns">Builds all three parts in Claude Code. Owns the scoring model, the content generation pipeline, the simulator interface, and the Part 3 dashboard. Consumes all data from João's pipelines. Does not build data infrastructure — only the application layer on top of it.</div>
+      <div class="tc-tags">
+        <span class="tc-tag" style="background:rgba(61,139,255,.12);color:var(--p1);">Part 1 — Scoring engine</span>
+        <span class="tc-tag" style="background:rgba(0,229,160,.1);color:var(--p2);">Part 2 — Content gen + Simulator</span>
+        <span class="tc-tag" style="background:rgba(255,140,48,.1);color:var(--p3);">Part 3 — ROI dashboard</span>
+      </div>
+    </div>
+
+    <div class="team-card">
+      <div class="tc-role" style="color:var(--accent);">Data Architecture</div>
+      <div class="tc-name">João</div>
+      <div class="tc-title">Data Infrastructure Engineer</div>
+      <div class="tc-owns">Builds and maintains all BigQuery/Hive pipelines that feed QA Hero. Owns the four key tables: tickets extract, scored_tickets, training_sessions, roi_results. SLA: T-1 refresh by 6AM. Also mentors team on SQL when needed.</div>
+      <div class="tc-tags">
+        <span class="tc-tag" style="background:rgba(0,229,160,.1);color:var(--p2);">All data pipelines</span>
+        <span class="tc-tag" style="background:rgba(0,229,160,.1);color:var(--p2);">Schema design (with Letícia)</span>
+      </div>
+    </div>
+
+    <div class="team-card">
+      <div class="tc-role" style="color:var(--p3);">L&D Strategy</div>
+      <div class="tc-name">Tefa</div>
+      <div class="tc-title">L&D QA Manager — Part 2 Direction Owner</div>
+      <div class="tc-owns">Owns the pedagogical framework for all of Part 2. Defines what good training content looks like before any generation model is built. Approves the golden set of module examples. Designs the difficulty progression for simulator scenarios with Adham. Nothing in Part 2 goes into build without Tefa's sign-off.</div>
+      <div class="tc-tags">
+        <span class="tc-tag" style="background:rgba(0,229,160,.1);color:var(--p2);">Part 2 — Pedagogical framework</span>
+        <span class="tc-tag" style="background:rgba(0,229,160,.1);color:var(--p2);">Content golden set</span>
+        <span class="tc-tag" style="background:rgba(0,229,160,.1);color:var(--p2);">Scenario design lead</span>
+      </div>
+    </div>
+
+    <div class="team-card">
+      <div class="tc-role" style="color:var(--pu);">AI + L&D Build</div>
+      <div class="tc-name">Adham</div>
+      <div class="tc-title">QA L&D Analyst — Hands-On Builder (Part 2)</div>
+      <div class="tc-owns">Builds Part 2 alongside Stepha — specifically the content generation logic and the simulator customer personas. Owns the scenario library: writes, tests, and calibrates all customer personas and scenario scripts. Strong AI knowledge means he can directly implement generation prompts and evaluate their output quality.</div>
+      <div class="tc-tags">
+        <span class="tc-tag" style="background:rgba(155,111,255,.1);color:var(--pu);">Content generation prompts</span>
+        <span class="tc-tag" style="background:rgba(155,111,255,.1);color:var(--pu);">Simulator persona library</span>
+        <span class="tc-tag" style="background:rgba(155,111,255,.1);color:var(--pu);">Fast-path model calibration</span>
+      </div>
+    </div>
+
+    <div class="team-card">
+      <div class="tc-role" style="color:var(--p2);">UX + CSR Experience</div>
+      <div class="tc-name">María</div>
+      <div class="tc-title">QA L&D Analyst — CSR Usability Owner</div>
+      <div class="tc-owns">Owns every aspect of how the CSR experiences Part 2. The single filter for all design decisions: "Will a CSR use this voluntarily during a break?" Designs the learning path visual, the simulator entry experience, the feedback framing, and the progress display. No Part 2 interface ships without María's approval.</div>
+      <div class="tc-tags">
+        <span class="tc-tag" style="background:rgba(0,229,160,.1);color:var(--p2);">CSR interface design</span>
+        <span class="tc-tag" style="background:rgba(0,229,160,.1);color:var(--p2);">Engagement and retention UX</span>
+        <span class="tc-tag" style="background:rgba(0,229,160,.1);color:var(--p2);">Mobile-first experience</span>
+      </div>
+    </div>
+
+    <div class="team-card">
+      <div class="tc-role" style="color:var(--p3);">ROI + Measurement</div>
+      <div class="tc-name">Letícia</div>
+      <div class="tc-title">Special Design Manager — Part 3 Owner</div>
+      <div class="tc-owns">Owns all of Part 3. Designs the A/B test methodology, defines the measurement window, calculates the required sample size, designs the report format for managers and directors, and ensures the ROI number presented to leadership is statistically defensible. Defines the Part 2 output schema (what data Part 3 needs) before Stepha builds the simulator output.</div>
+      <div class="tc-tags">
+        <span class="tc-tag" style="background:rgba(255,140,48,.1);color:var(--p3);">A/B test design</span>
+        <span class="tc-tag" style="background:rgba(255,140,48,.1);color:var(--p3);">ROI methodology</span>
+        <span class="tc-tag" style="background:rgba(255,140,48,.1);color:var(--p3);">Manager/Director report format</span>
+        <span class="tc-tag" style="background:rgba(255,140,48,.1);color:var(--p3);">Part 2 output schema</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:24px;margin-top:20px;">
+    <div style="font-family:'Space Mono',monospace;font-size:10px;font-weight:700;letter-spacing:2px;color:var(--g3);text-transform:uppercase;margin-bottom:12px;">Coordination rule</div>
+    <p style="font-size:14px;color:rgba(255,255,255,.7);line-height:1.7;">Stepha is the build owner but she is not the design owner of Part 2. <strong style="color:var(--wh)">Tefa designs → Adham builds content logic → María designs UX → Stepha implements in Claude Code.</strong> This sequence is non-negotiable. Building before designing produces the wrong product at the right pace. Letícia defines the Part 3 data requirements before any Part 2 output schema is finalized — the two parts are coupled at the data layer.</p>
+  </div>
+</section>
+
+<!-- ══════ BEFORE WE BUILD ══════ -->
+<section class="bg2" id="decisions">
+  <div class="sl">Before We Build</div>
+  <h2 class="st">The decisions that<br><em>must come first.</em></h2>
+
+  <p style="font-size:16px;color:rgba(255,255,255,.6);max-width:560px;margin-bottom:36px;line-height:1.75;">
+    These are not technical decisions. They are product and business decisions that determine what gets built. Making them after building starts means rebuilding. Making them before means building the right thing the first time.
+  </p>
+
+  <div style="border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.06);">
+    <div class="bb-row head">
+      <div class="bb-cell">Decision</div>
+      <div class="bb-cell">Why it cannot wait</div>
+      <div class="bb-cell">Who decides</div>
+      <div class="bb-cell">Affects</div>
+    </div>
+    <div class="bb-row">
+      <div class="bb-cell"><div class="bb-decision">Which 5–7 checklist dimensions get scored in v1?</div></div>
+      <div class="bb-cell bb-why">The scoring model is calibrated against specific dimensions. Building it for all 20+ dimensions in v1 means calibrating 20+ models — the accuracy validation alone will take months.</div>
+      <div class="bb-cell bb-who-cell">Tefa + QA Managers</div>
+      <div class="bb-cell"><span class="bb-block bb-1">Part 1</span></div>
+    </div>
+    <div class="bb-row">
+      <div class="bb-cell"><div class="bb-decision">What is the accuracy threshold before Part 1 feeds Part 2?</div></div>
+      <div class="bb-cell bb-why">If the diagnosis is wrong, the training is wrong. A CSR trained for the wrong error type will not improve. Worse: they will be confused about why they're being trained on something they don't think is their problem.</div>
+      <div class="bb-cell bb-who-cell">Stepha + Tefa + Brayan</div>
+      <div class="bb-cell"><span class="bb-block bb-1">Part 1</span> <span class="bb-block bb-2">Part 2</span></div>
+    </div>
+    <div class="bb-row">
+      <div class="bb-cell"><div class="bb-decision">CSR data privacy policy — what goes to managers?</div></div>
+      <div class="bb-cell bb-why">If CSRs learn that simulator session data goes to their managers, they will not use the simulator. This kills Part 2 — and without Part 2, Part 3 has no data. The privacy policy is the foundation of adoption.</div>
+      <div class="bb-cell bb-who-cell">Tefa + HR + Letícia</div>
+      <div class="bb-cell"><span class="bb-block bb-2">Part 2</span> <span class="bb-block bb-3">Part 3</span></div>
+    </div>
+    <div class="bb-row">
+      <div class="bb-cell"><div class="bb-decision">Real anonymized tickets or synthetic scenarios for the simulator?</div></div>
+      <div class="bb-cell bb-why">Real cases are more effective for training. Synthetic cases are legally simpler. The data architecture for the simulator scenario library changes completely depending on this decision. Changing it mid-build means rebuilding the scenario library from scratch.</div>
+      <div class="bb-cell bb-who-cell">Adham + Tefa + Legal</div>
+      <div class="bb-cell"><span class="bb-block bb-2">Part 2</span></div>
+    </div>
+    <div class="bb-row">
+      <div class="bb-cell"><div class="bb-decision">Minimum sample size for A/B test validity</div></div>
+      <div class="bb-cell bb-why">If Delivery BR does not have enough CSRs for a statistically valid result, the ROI number presented to leadership will be challenged. Better to know this before launch and adjust the framing than to present a number that collapses under scrutiny.</div>
+      <div class="bb-cell bb-who-cell">Brayan + Letícia</div>
+      <div class="bb-cell"><span class="bb-block bb-3">Part 3</span></div>
+    </div>
+    <div class="bb-row" style="border-bottom:none;">
+      <div class="bb-cell"><div class="bb-decision">Part 2 → Part 3 output schema (what fields?)</div></div>
+      <div class="bb-cell bb-why">Letícia needs specific data fields from Part 2 to calculate ROI. If Stepha builds the Part 2 output schema before Letícia defines what Part 3 needs, the two will be incompatible and both will need to be rebuilt.</div>
+      <div class="bb-cell bb-who-cell">Letícia + Stepha</div>
+      <div class="bb-cell"><span class="bb-block bb-2">Part 2</span> <span class="bb-block bb-3">Part 3</span></div>
+    </div>
+  </div>
+
+  <div style="background:rgba(0,229,160,.05);border:1px solid rgba(0,229,160,.15);border-radius:12px;padding:24px;margin-top:24px;">
+    <div style="font-family:'Space Mono',monospace;font-size:10px;font-weight:700;letter-spacing:2px;color:var(--p2);text-transform:uppercase;margin-bottom:10px;">The build sequence that makes all of this work</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px;color:rgba(255,255,255,.75);">
+      <span style="background:rgba(61,139,255,.12);color:var(--p1);padding:6px 12px;border-radius:4px;font-weight:600;font-family:'Space Mono',monospace;font-size:12px;">Decisions made</span>
+      <span style="color:var(--g3);">→</span>
+      <span style="background:rgba(0,229,160,.1);color:var(--p2);padding:6px 12px;border-radius:4px;font-weight:600;font-family:'Space Mono',monospace;font-size:12px;">João: pipelines</span>
+      <span style="color:var(--g3);">→</span>
+      <span style="background:rgba(0,229,160,.1);color:var(--p2);padding:6px 12px;border-radius:4px;font-weight:600;font-family:'Space Mono',monospace;font-size:12px;">Stepha: Part 1 scoring</span>
+      <span style="color:var(--g3);">→</span>
+      <span style="background:rgba(0,229,160,.1);color:var(--p2);padding:6px 12px;border-radius:4px;font-weight:600;font-family:'Space Mono',monospace;font-size:12px;">Human accuracy audit</span>
+      <span style="color:var(--g3);">→</span>
+      <span style="background:rgba(155,111,255,.1);color:var(--pu);padding:6px 12px;border-radius:4px;font-weight:600;font-family:'Space Mono',monospace;font-size:12px;">Letícia: schema</span>
+      <span style="color:var(--g3);">→</span>
+      <span style="background:rgba(0,229,160,.1);color:var(--p2);padding:6px 12px;border-radius:4px;font-weight:600;font-family:'Space Mono',monospace;font-size:12px;">Adham + María: Part 2 design</span>
+      <span style="color:var(--g3);">→</span>
+      <span style="background:rgba(0,229,160,.1);color:var(--p2);padding:6px 12px;border-radius:4px;font-weight:600;font-family:'Space Mono',monospace;font-size:12px;">Stepha: Part 2 build</span>
+      <span style="color:var(--g3);">→</span>
+      <span style="background:rgba(255,140,48,.1);color:var(--p3);padding:6px 12px;border-radius:4px;font-weight:600;font-family:'Space Mono',monospace;font-size:12px;">Pilot + A/B test</span>
+      <span style="color:var(--g3);">→</span>
+      <span style="background:rgba(255,140,48,.1);color:var(--p3);padding:6px 12px;border-radius:4px;font-weight:600;font-family:'Space Mono',monospace;font-size:12px;">Stepha: Part 3 dashboard</span>
+      <span style="color:var(--g3);">→</span>
+      <span style="background:rgba(0,229,160,.08);color:var(--p2);padding:6px 12px;border-radius:4px;font-weight:600;font-family:'Space Mono',monospace;font-size:12px;">ROI to leadership</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ COMMERCIAL VISION ══════ -->
+<section class="bg1">
+  <div class="sl">Commercial Vision</div>
+  <h2 class="st">Why this is <em>sellable.</em></h2>
+
+  <p style="font-size:16px;color:rgba(255,255,255,.6);max-width:600px;margin-bottom:36px;line-height:1.75;">
+    QA Hero is built for DiDi Service Operations. But every design decision is made with an external buyer in mind. The system is modular, configurable, and built on a universal framework — the Universal Checklist can be replaced with any client's quality rubric in under a day.
+  </p>
+
+  <div class="comm-grid">
+    <div class="comm-card">
+      <h4>The gap in the market</h4>
+      <p>Existing QA tools (Evaluagent, Playvs, MaestroQA) score tickets and produce reports. None of them close the loop: score → personalized training → ROI measurement. QA Hero is the first system that connects all three — and proves whether the training investment worked.</p>
+    </div>
+    <div class="comm-card">
+      <h4>The modular sell</h4>
+      <p>Part 1 alone is a QA Intelligence platform. Part 2 alone is a personalized L&D system. Part 3 alone is an L&D ROI measurement tool. But the full system — all three integrated — is the only product in the market that closes the entire quality improvement loop from diagnosis to proof.</p>
+    </div>
+    <div class="comm-card">
+      <h4>The Universal Checklist as a differentiator</h4>
+      <p>The scoring framework is configurable. A client brings their quality rubric — QA Hero wraps AI around it. This means the product sells to any BPO, any contact center, any company with a CSR team and a quality standard. The addressable market is every service operation in Latin America with 50+ agents.</p>
+    </div>
+    <div class="comm-card">
+      <h4>What makes it defensible</h4>
+      <p>The ROI loop. Any vendor can claim their training improves CSAT. QA Hero is the only system that produces a statistically validated A/B test result that proves it did — with a specific number, a specific confidence level, and a specific comparison group. This is what closes enterprise deals.</p>
+    </div>
+  </div>
+
+  <div style="background:var(--d2);border-radius:14px;padding:36px;margin-top:24px;text-align:center;">
+    <div style="font-family:'Space Mono',monospace;font-size:10px;font-weight:700;letter-spacing:3px;color:var(--g3);text-transform:uppercase;margin-bottom:16px;">The one-sentence pitch for any external client</div>
+    <p style="font-size:20px;font-weight:600;color:var(--wh);line-height:1.7;max-width:640px;margin:0 auto;">
+      "QA Hero finds out which of your agents needs training, trains them on exactly what they're missing, and then <span style="color:var(--accent)">proves — with a control group — that the training actually worked.</span>"
+    </p>
+  </div>
+</section>
+
+<!-- ══════ FOOTER ══════ -->
+<footer>
+  <div>
+    <div class="fl">QA HERO</div>
+    <div class="fls">Product Specification · v1.0 · DiDi Service Operations · 2026</div>
+  </div>
+  <div class="fc">
+    <h5>The team</h5>
+    <p>Stepha — AI + Engineering (Claude Code)<br>
+    João — Data Architecture<br>
+    Tefa — L&D Strategy (Part 2)<br>
+    Adham — AI + L&D Build (Part 2)<br>
+    María — CSR UX (Part 2)<br>
+    Letícia — ROI Design (Part 3)</p>
+  </div>
+  <div class="fc">
+    <h5>Three parts</h5>
+    <p>Part 1 — Intelligence Dashboard + AI Agent<br>
+    Part 2 — Personalized Training + Simulator<br>
+    Part 3 — ROI Loop with A/B test</p>
+  </div>
+  <div class="fc">
+    <h5>The rule</h5>
+    <p>Design before build. Always.<br>
+    Tefa designs → Adham + María build content/UX →<br>
+    Letícia defines schema → Stepha implements.<br>
+    No exceptions.</p>
+  </div>
+</footer>
+
+</body>
+</html>
